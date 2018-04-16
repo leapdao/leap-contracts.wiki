@@ -1,10 +1,10 @@
 At [Parsec Labs](https://parseclabs.org/) we love fraud proofs, they power the security of our Plasma chain and keep the validators in check. We have set up a chain on the Rinkeby testnet, but some malicious validators have submitted invalid blocks! Help us to invalidate the blocks and slack the miners' stacks. Participate with the following steps:
 
-1. review blocks.
-2. submit 3 different fraud proofs.
-3. mine next block.
+1. Review blocks.
+2. Submit 3 different fraud proofs.
+3. Mine next block.
 
-Each successful transaction will receive one of the crypto-kitties shown in the slides here (todo: link).
+Each successful transaction will receive one of the crypto-kitties shown in the [Plasma presentation](http://parseclabs.org/files/PlasmaPresentation.pdf).
 
 ![sidechain overview](img/overview.png)
 

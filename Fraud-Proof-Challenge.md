@@ -2,7 +2,7 @@
 
 ## Parsec Bridge Address:
 
-`0xa0a368325920b028e4da0ee2d7ccd8468b7ad1ee`
+[0xa0a368325920b028e4da0ee2d7ccd8468b7ad1ee](https://rinkeby.etherscan.io/address/0xa0a368325920b028e4da0ee2d7ccd8468b7ad1ee)
 
 ## Parsec Bridge Interface:
 ```

@@ -1,4 +1,4 @@
-At [Parsec Labs](https://parseclabs.org/) we love fraud proofs, they power the security of our Plasma chain and keep the validators in check. We have set up a chain on the Rinkeby testnet, but some malicious validators have submitted invalid blocks! Help us to invalidate the blocks and slack the miners' stacks. Participate with the following steps:
+At [Parsec Labs](https://parseclabs.org/) we love fraud proofs, they power the security of our Plasma chain and keep the validators in check. We have set up a chain on the Rinkeby testnet, but some malicious validators have submitted invalid blocks or withheld block data! Help us to invalidate the blocks and slack the miners' stacks. Participate with the following steps:
 
 1. Review blocks.
 2. Submit 3 different fraud proofs.

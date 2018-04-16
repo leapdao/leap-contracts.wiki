@@ -44,36 +44,74 @@ contract ParsecBridge {
 
 ## Block 0x9e27:
 blockHash: `0x9e275bf0e771ff15915654c360b89394b09bc98b56eed1194fdfe9ebb03b245f`
+height: 1
+signer: `c`
+txList: `new Tx().coinbase(blockReward, c)`
 
 ## Block 0xadf5:
 blockHash: `0xadf5d3edfcff1005aacd52dff082e99b1b8153496c6081881cd424b3c429a6b2`
+height: 2
+signer: `d`
+txList: `new Tx().coinbase(blockReward, d)`, `new Tx().transfer([{prevTx: cb.hash(), outPos: 0}], [{blockReward, addr: d}])`
 
 ## Block 0x9e9c:
 blockHash: `0x9e9c35b7dc0660868aa2610f8953c2f60717c772a6e57583dde8ace1192beeb3`
+height: 3
+signer: `c`
+txList: `new Tx().coinbase(blockReward, c)`, `new Tx().deposit(depositId, blockReward, e)`
+
 
 ## Block 0xc5d1:
 blockHash: `0xc5d1e2f8486790f3b23be5d68cd17d1ce388681824ead9f95240a49c94e6d8e5`
+height: 4
+signer: `e`
+txList: `new Tx().coinbase(blockReward, e)`
 
 ## Block 0xd0e4:
 blockHash: `0xd0e4c6e64b8ddbd6427e906856b1a9e44ba7e1803698bfd5358fbfd32261da4a`
+height: 5
+signer: `c`
+txList: `new Tx().coinbase(blockReward, c)`
 
 ## Block 0xa301:
 blockHash: `0xa30133bdb51ad0f5f4b1e77095bd2a215e3defa205060730bd277b958701b5dc`
+height: 3
+signer: `d`
+txList: `new Tx().coinbase(blockReward, d)`
 
 ## Block 0xf665:
 blockHash: `0xf665ec388eebab4a601a4ed0321901ffca25dfb9632d6e77ee21c843b12dc72e`
+height: 4
+signer: `d`
+txList: `new Tx().coinbase(blockReward, d)`
 
 ## Block 0x38bc:
 blockHash: `0x38bc8fbe8c636b6da90b3320c549fa95b3496eefb5b0891ff02101fe99b13a4b`
+height: 5
+signer: `d`
+txList: `new Tx().coinbase(blockReward, d)`
+
 
 ## Block 0x1a5f:
 blockHash: `0x1a5f26d8e6735c5db8b40283b67b270c9c33b23f8829eef193092cd5c41e5e01`
+height: 6
+signer: `d`
+txList: `new Tx().coinbase(blockReward, d)`
 
 ## Block 0x298d:
 blockHash: `0x298d89b69d02054ffe9323f4f6fcad3bc0c6d35c1aa85a5dce3417148e73835e`
+height: 3
+signer: `c`
+txList: `new Tx().coinbase(blockReward, c)`, `new Tx().deposit(depositId, blockReward, c)`
 
 ## Block 0x51d7:
 blockHash: `0x51d7c43f1061a533c156961b2a034cfe3eeddf9335e2fdb7da10bdf0e9f82a72`
+height: 4
+signer: `c`
+txList: `new Tx().coinbase(blockReward, c)`
 
 ## Block 0xfc90:
 blockHash: `0xfc90987d81928e1c7a14562dc83f00b89a5fbf035adb16b35df304b31d47007a`
+height: 4
+signer: `c`
+txList: `new Tx().coinbase(blockReward, c)`, `new Tx().transfer([{prevTx: cb.hash(), outPos: 0}], [{blockReward, addr: d}])`

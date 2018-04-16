@@ -107,7 +107,7 @@ txList: `new Tx().coinbase(blockReward, d)`
 blockHash: `0xf665ec388eebab4a601a4ed0321901ffca25dfb9632d6e77ee21c843b12dc72e`  
 height: 4  
 signer: `d`  
-txList: `new Tx().coinbase(blockReward, d)`  
+txList: xxx data withholding, other operators will not build on this block xxxx
 
 ## Block 0x38bc:
 blockHash: `0x38bc8fbe8c636b6da90b3320c549fa95b3496eefb5b0891ff02101fe99b13a4b`  

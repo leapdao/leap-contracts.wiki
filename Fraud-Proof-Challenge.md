@@ -1,4 +1,4 @@
-![sidechain overview](../img/overview.png)
+![sidechain overview](wiki/img/overview.png)
 
 ## Parsec Bridge Address:
 

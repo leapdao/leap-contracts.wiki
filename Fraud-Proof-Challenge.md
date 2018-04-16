@@ -1,3 +1,5 @@
+![sidechain overview](../img/overview.png)
+
 ## Parsec Bridge Address:
 
 `0xa0a368325920b028e4da0ee2d7ccd8468b7ad1ee`
@@ -129,3 +131,7 @@ blockHash: `0xfc90987d81928e1c7a14562dc83f00b89a5fbf035adb16b35df304b31d47007a`
 height: 4  
 signer: `c`  
 txList: `new Tx().coinbase(blockReward, c)`, `new Tx().transfer([{prevTx: cb.hash(), outPos: 0}], [{blockReward, addr: d}])`
+
+## Fraud Proof Lib:
+
+[https://github.com/parsec-labs/parsec-lib](https://github.com/parsec-labs/parsec-lib#create-transaction-proof)

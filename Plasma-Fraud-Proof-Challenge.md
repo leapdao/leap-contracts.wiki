@@ -1,8 +1,8 @@
-At [Parsec Labs](https://parseclabs.org/) we love fraud proofs! Fraud proofs power the security of our Plasma chain and keep the validators in check. We have set up a chain on the Rinkeby testnet, but some malicious validators have submitted invalid blocks or withheld block data! 😱  Help us to invalidate the blocks and slash the miners' stacks. 💪  Participate with the following steps:
+At [Parsec Labs](https://parseclabs.org/) we ❤️  fraud proofs! Fraud proofs power the security of our Plasma chain and keep the validators in check. We have set up a chain on the Rinkeby testnet, but some malicious validators have submitted invalid blocks or withheld block data! 😱  Help us to invalidate the blocks and slash the validators' stakes. 💪 Participate with the following steps:
 
 1. Review blocks.
 2. Submit 3 different fraud proofs.
-3. Mine next block.
+3. Submit next block.
 
 Each successful transaction will receive one of the crypto-kitties shown in the [Plasma presentation](http://parseclabs.org/files/PlasmaPresentation.pdf).
 
@@ -130,8 +130,10 @@ Generating a proof:
   const proof = block.proof(tx1);
 ```
 
-## Mining Hints:
+## Submitting Block Hints:
 
 To become a validator, you need the staking token (PSC). Check out our [PSC faucet](http://stake-dev.parseclabs.org/faucet#0xc119429d57b4b5b46d17cc4277b35e222989d5a4).
 
 Once you have tokens, you can user the [staking interface](http://stake-dev.parseclabs.org/#0xc119429d57b4b5b46d17cc4277b35e222989d5a4) to auction a slot.
+
+Use the `submitPeriod(yourSlotId, previousRoot, newRoot)` function from the ABI to submit a new Block.

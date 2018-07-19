@@ -132,6 +132,6 @@ Generating a proof:
 
 ## Mining Hints:
 
-To become a validator, you need the staking token (PSC) to auction a slot. Check out our [PSC faucet](http://stake-dev.parseclabs.org/faucet#0xc119429d57b4b5b46d17cc4277b35e222989d5a4).
+To become a validator, you need the staking token (PSC). Check out our [PSC faucet](http://stake-dev.parseclabs.org/faucet#0xc119429d57b4b5b46d17cc4277b35e222989d5a4).
 
 Once you have tokens, you can user the [staking interface](http://stake-dev.parseclabs.org/#0xc119429d57b4b5b46d17cc4277b35e222989d5a4) to auction a slot.

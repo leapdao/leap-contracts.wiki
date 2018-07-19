@@ -116,17 +116,19 @@ txList: `const tx6= Tx.fromRaw('0x0311f1afcb6eb68a85e2cedad832798a9d402557c85199
 
 Constructing a block:
 ```
-  import { Block, Tx } from 'parsec-lib';
-  let block = new Block(1);
-  const tx1 = Tx.fromRaw('hex data here');
-  const tx2 = Tx.fromRaw('hex data here');
+  import { Block, Tx } from 'parsec-lib';    // import the lib
+  let block = new Block(1);                  // height = 1
+  const tx1 = Tx.fromRaw('hex data here');   // TODO: replace with hex data form previous section
+  const tx2 = Tx.fromRaw('hex data here');   // TODO: replace with hex data form previous section
   block.addTx(tx1);
   block.addTx(tx2);
+  // done
 ```
 
 Generating a proof:
 ```
   const proof = block.proof(tx1);
+  console.log(proof);                        // TODO: submit the output to the contract
 ```
 
 ## Submitting Block Hints:

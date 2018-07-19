@@ -116,6 +116,7 @@ txList: `const tx6= Tx.fromRaw('0x0311f1afcb6eb68a85e2cedad832798a9d402557c85199
 
 Constructing a block:
 ```
+  import { Block, Tx } from 'parsec-lib';
   let block = new Block(1);
   const tx1 = Tx.fromRaw('hex data here');
   const tx2 = Tx.fromRaw('hex data here');

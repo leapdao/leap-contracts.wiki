@@ -21,13 +21,12 @@ also check out the [repository](https://github.com/parsec-labs/parsec-lib).
 [rinkeby faucet](https://www.rinkeby.io/#faucet)
 
 **3. Bind to contract:**
-## Parsec Bridge Address:
 
-[0xc119429d57b4b5b46d17cc4277b35e222989d5a4](https://rinkeby.etherscan.io/address/0xc119429d57b4b5b46d17cc4277b35e222989d5a4)
+Parsec Bridge Address:[0xc119429d57b4b5b46d17cc4277b35e222989d5a4](https://rinkeby.etherscan.io/address/0xc119429d57b4b5b46d17cc4277b35e222989d5a4)
 
 Hint: use [Remix](http://remix.ethereum.org/) for simplicity of reading and writing to contract.
 
-## Parsec Bridge Interface:
+Parsec Bridge Interface:
 ```
 pragma solidity ^0.4.24;
 

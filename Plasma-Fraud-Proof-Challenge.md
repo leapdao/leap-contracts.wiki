@@ -10,7 +10,7 @@ Each successful transaction will receive one of the crypto-kitties shown in the 
 
 ## Parsec Bridge Address:
 
-[0xa0a368325920b028e4da0ee2d7ccd8468b7ad1ee](https://rinkeby.etherscan.io/address/0xa0a368325920b028e4da0ee2d7ccd8468b7ad1ee)
+[0xc119429d57b4b5b46d17cc4277b35e222989d5a4](https://rinkeby.etherscan.io/address/0xc119429d57b4b5b46d17cc4277b35e222989d5a4)
 
 ## Parsec Bridge Interface:
 ```
@@ -59,86 +59,38 @@ contract ParsecBridge {
 }
 ```
 
-# Constants:
-blockReward: `5000000`  
-a: `0x634B47d61F93d2096672743c5e3BCDD25f18c350`  
-b: `0x7159fC66D7Df6Fa51C99Eaf96C160Fa8a9EC7287`  
-c: `0x8ccfd031639D8d9F46133859EA80DEaF5dee9Be3`  
+
+## Genesis Block:
+blockHash: `0x4920616d207665727920616e6772792c20627574206974207761732066756e21`  
+height: `0`  
+txList: `-`  
+
+## Block 0xcd:
+blockHash: `0xcd4389364d24815a27b3427da939a886585126fa99c4fc4297e33229280ad1e6`  
+height: `1`  
+txList: `const tx1 = Tx.fromRaw('0x0211000000010000000005e69ec00000f3beac30c498d9e26865f34fcaa57dbb935b0d74');`, `const tx2 = Tx.fromRaw('0x0311846e4f732fd1c80e0a6d608cb0c732cfbe5cbf0efe1397c3d9a44f24170fd2f500d5275e033eb32583b0bdb0e0ef8c8164c43066868ad01eafc4491a980c4d84506d308f7995d30a855d9e5bafc73ed6ca4a6bebcf54569d161a774e64354c0ac11b0000000005e69ec00000e10f3d125e5f4c753a6456fc37123cf17c6900f2')`  
+
+## Block 0x7e:
+blockHash: `0x7ea11ec101e7e5ed3786a4c1bec1b04f667f3c70f342094a44ec3a2cd7037274`  
+height: `2`  
+txList: `const tx3 = Tx.fromRaw('0x0311846e4f732fd1c80e0a6d608cb0c732cfbe5cbf0efe1397c3d9a44f24170fd2f500d5275e033eb32583b0bdb0e0ef8c8164c43066868ad01eafc4491a980c4d84506d308f7995d30a855d9e5bafc73ed6ca4a6bebcf54569d161a774e64354c0ac11b0000000005e69ec00000e10f3d125e5f4c753a6456fc37123cf17c6900f2')`  
+
+## Block 0xa3:
+blockHash: `0xa380889bc821e85122f8d96ffb7d980bb86a0336f4d93888005b38a8b9fcc65a`  
+height: `2`  
+txList: `const tx4 = Tx.fromRaw('0x0311efcb630956a7b3c52eb6cda0ee11be33936562bf60214cd67794dc812353a0a200505d7bb19f0ac44a6e4c3715755c74a467ae385750b950c7d870bc77a4aa24bd2d41ea9b733b5290d08eae142233f3e546c5010abe50b843074a961547567f101c0000000005e69ec00000e10f3d125e5f4c753a6456fc37123cf17c6900f2')`  
 
 
-## Block 0x9e27:
-blockHash: `0x9e275bf0e771ff15915654c360b89394b09bc98b56eed1194fdfe9ebb03b245f`  
-height: 1  
-signer: `c`  
-txList: `const cb = new Tx().coinbase(blockReward, c)`
+## Block 0xce:
+blockHash: `0xce935f92e6289b0bc532303f146c8de98e16a6986a054ce8c7f33ae19bb45edf`  
+height: `3`  
+txList: `const tx5= Tx.fromRaw('0x0211000000020000000005e69ec00000e10f3d125e5f4c753a6456fc37123cf17c6900f2')`  
 
-## Block 0xadf5:
-blockHash: `0xadf5d3edfcff1005aacd52dff082e99b1b8153496c6081881cd424b3c429a6b2`  
-height: 2  
-signer: `d`  
-txList: `new Tx().coinbase(blockReward, d)`, `new Tx().transfer([{prevTx: cb.hash(), outPos: 0}], [{blockReward, addr: d}])`
+## Block 0xd0:
+blockHash: `0xd02867920f8c3928666d3aaa7f39515fb4e5ec945e83908920208b9f565a3121`  
+height: `3`  
+txList: `const tx5= Tx.fromRaw('0x0311f1afcb6eb68a85e2cedad832798a9d402557c85199a5cd8861948a1a279ebc0200e52762194a99e0afa59337fd512979b0e575b5025929a1149b38cd50f096883d25b874d0f7d69321085ea17f789fdb245583f217f84ca14eef5a2b4b8f0e145c1b0000000005e69ec00000e10f3d125e5f4c753a6456fc37123cf17c6900f2')`  
 
-## Block 0x9e9c:
-blockHash: `0x9e9c35b7dc0660868aa2610f8953c2f60717c772a6e57583dde8ace1192beeb3`  
-height: 3  
-signer: `c`  
-txList: `new Tx().coinbase(blockReward, c)`, `new Tx().deposit(1, blockReward, e)`
-
-
-## Block 0xc5d1:
-blockHash: `0xc5d1e2f8486790f3b23be5d68cd17d1ce388681824ead9f95240a49c94e6d8e5`  
-height: 4  
-signer: `e`  
-txList: `new Tx().coinbase(blockReward, e)`  
-
-## Block 0xd0e4:
-blockHash: `0xd0e4c6e64b8ddbd6427e906856b1a9e44ba7e1803698bfd5358fbfd32261da4a`  
-height: 5  
-signer: `c`  
-txList: `new Tx().coinbase(blockReward, c)`  
-
-## Block 0xa301:
-blockHash: `0xa30133bdb51ad0f5f4b1e77095bd2a215e3defa205060730bd277b958701b5dc`  
-height: 3  
-signer: `d`  
-txList: `new Tx().coinbase(blockReward, d)`  
-
-## Block 0xf665:
-blockHash: `0xf665ec388eebab4a601a4ed0321901ffca25dfb9632d6e77ee21c843b12dc72e`  
-height: 4  
-signer: `d`  
-txList: xxx data withholding, other operators will not build on this block xxxx
-
-## Block 0x38bc:
-blockHash: `0x38bc8fbe8c636b6da90b3320c549fa95b3496eefb5b0891ff02101fe99b13a4b`  
-height: 5  
-signer: `d`  
-txList: `new Tx().coinbase(blockReward, d)`  
-
-
-## Block 0x1a5f:
-blockHash: `0x1a5f26d8e6735c5db8b40283b67b270c9c33b23f8829eef193092cd5c41e5e01`  
-height: 6  
-signer: `d`  
-txList: `new Tx().coinbase(blockReward, d)`  
-
-## Block 0x298d:
-blockHash: `0x298d89b69d02054ffe9323f4f6fcad3bc0c6d35c1aa85a5dce3417148e73835e`  
-height: 3  
-signer: `c`  
-txList: `new Tx().coinbase(blockReward, c)`, `new Tx().deposit(1, blockReward, c)`  
-
-## Block 0x51d7:
-blockHash: `0x51d7c43f1061a533c156961b2a034cfe3eeddf9335e2fdb7da10bdf0e9f82a72`  
-height: 4  
-signer: `c`  
-txList: `new Tx().coinbase(blockReward, c)`  
-
-## Block 0xfc90:
-blockHash: `0xfc90987d81928e1c7a14562dc83f00b89a5fbf035adb16b35df304b31d47007a`  
-height: 4  
-signer: `c`  
-txList: `new Tx().coinbase(blockReward, c)`, `new Tx().transfer([{prevTx: cb.hash(), outPos: 0}], [{blockReward, addr: d}])`
 
 ## Fraud Proof Lib:
 

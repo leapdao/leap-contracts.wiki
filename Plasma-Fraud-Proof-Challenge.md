@@ -1,4 +1,4 @@
-At [Parsec Labs](https://parseclabs.org/) we love fraud proofs, they power the security of our Plasma chain and keep the validators in check. We have set up a chain on the Rinkeby testnet, but some malicious validators have submitted invalid blocks or withheld block data! Help us to invalidate the blocks and slash the miners' stacks. Participate with the following steps:
+At [Parsec Labs](https://parseclabs.org/) we love fraud proofs! Fraud proofs power the security of our Plasma chain and keep the validators in check. We have set up a chain on the Rinkeby testnet, but some malicious validators have submitted invalid blocks or withheld block data! 😱  Help us to invalidate the blocks and slash the miners' stacks. 💪  Participate with the following steps:
 
 1. Review blocks.
 2. Submit 3 different fraud proofs.
@@ -25,52 +25,55 @@ also check out the [repository](https://github.com/parsec-labs/parsec-lib).
 
 [0xc119429d57b4b5b46d17cc4277b35e222989d5a4](https://rinkeby.etherscan.io/address/0xc119429d57b4b5b46d17cc4277b35e222989d5a4)
 
+Hint: use [Remix](http://remix.ethereum.org/) for simplicity.
+
 ## Parsec Bridge Interface:
 ```
-pragma solidity ^0.4.19;
+pragma solidity ^0.4.24;
 
 contract ParsecBridge {
     
-  struct Block {
+  struct Period {
     bytes32 parent; // the id of the parent node
-    uint64 height;  // the hight this block is stored at
+    uint32 height;  // the height of last block in period
     uint32 parentIndex; //  the position of this node in the Parent's children list
-    address operator; // the operator that submitted the block
+    uint8 slot;
+    uint32 timestamp;
+    uint64 reward;
     bytes32[] children; // unordered list of children below this node
-    // more node attributes here
   }
-  mapping(bytes32 => Block) public chain;
+  mapping(bytes32 => Period) public periods;
 
   struct Deposit {
-    uint64 height; 
+    uint64 height;
+    uint16 color;
     address owner;
     uint256 amount;
   }
   mapping(uint32 => Deposit) public deposits;
-  uint32 depositCount = 0;
 
-  uint32 public operatorCount;
-  uint64 public blockReward;
-  uint256 public totalStake;  
+  uint256 public epochLength; // length of epoch in periods (32 blocks)
   bytes32 public tipHash;
 
-  function join(uint256 amount) public;
+  // return (slot.eventCounter, slot.owner, slot.stake, slot.signer, slot.tendermint, slot.activationEpoch, slot.newOwner, slot. newStake, slot.newSigner, slot.newTendermint);
+
+  function getSlot(uint256 _slotId) constant public returns (uint32, address, uint64, address, bytes32, uint32, address, uint64, address, bytes32);
+
+  function bet(uint256 _slotId, uint256 _value, address _signerAddr, bytes32 _tenderAddr, address _owner) public;
   
-  function submitBlockAndPrune(bytes32 prevHash, bytes32 root, uint8 v, bytes32 r, bytes32 s, bytes32[] orphans) public;
-
-  function reportLightBranch(bytes32[] _data) public;
-
-  function reportInvalidDeposit(bytes32[] _txData) public;
+  function submitPeriod(uint256 _slotId, bytes32 _prevHash, bytes32 _root, uint256 _sigs) public;
 
   function reportDoubleSpend(bytes32[] _proof, bytes32[] _prevProof) public;
-  
-  function getBranchCount(bytes32 nodeId) public constant returns(uint childCount);
 
-  function getBranchAtIndex(bytes32 nodeId, uint index) public constant returns(bytes32 childId);
+  function challengeExit(bytes32[] _proof, bytes32[] _prevProof, uint256 _oIndex, uint256 _inputIndex) public;
 
-  function getTip(address[] _operators) public constant returns (bytes32, uint256);
+  function slashDoubleSig(uint256 _slotId, bytes32 _root1, uint8 _v1, bytes32 _r1, bytes32 _s1, bytes32 _root2, uint8 _v2, bytes32 _r2, bytes32 _s2) public;
+
+  function getTip() public constant returns (bytes32, uint256);
 }
 ```
+
+Also check the latest [code](https://github.com/parsec-labs/parsec-contracts/blob/feature/CAS/contracts/ParsecBridge.sol).
 
 ## Proof Data
 

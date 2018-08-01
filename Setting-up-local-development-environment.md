@@ -43,7 +43,7 @@ yarn
 ```
 Now start the node with:
 ```
-DEBUG=parsec,parsec:tx node index.js --config=../parsec-contracts/node_config.json
+DEBUG=parsec,parsec:tx,parsec:period node index.js --config=../parsec-contracts/node_config.json
 ```
 Should look something like this:
 

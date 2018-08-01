@@ -7,11 +7,19 @@ cd ParsecLabsRepos
 ```
 
 ### Deploying smart contracts
-First we will deploy the required smart contracts in our local truffle network. Start by cloning [parsec-contracts](https://github.com/parsec-labs/parsec-contracts/):
+First we will deploy the required smart contracts in our local truffle network. Start by cloning [parsec-contracts](https://github.com/parsec-labs/parsec-contracts/) and building it:
 ```
-git clone https://github.com/parsec-labs/parsec-contracts.git
+git clone -b migrations https://github.com/parsec-labs/parsec-contracts.git
 cd parsec-contracts/
+npm install
 ```
+Now run:
+```
+truffle develop
+```
+You should see something like this:
+![truffle](https://image.ibb.co/mgvdfe/Screen_Shot_2018_08_01_at_15_27_13.png)
+
 
 
 

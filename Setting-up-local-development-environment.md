@@ -73,12 +73,17 @@ npm install
 ```
 Now find your bridge address in the truffle console output and run this command:
 ```
-NETWORK_ID=6 BRIDGE_ADDR={your bridge address} yarn run start
+NETWORK_ID=4447 BRIDGE_ADDR={your bridge address} yarn run start
 ```
 You should now be able to visit the web-ui at http://localhost:1234. Now in metamask, select Costum RPC for the network provider and connect to http://localhost:9545. Then restore accounts from the seed given by the truffle console earlier. You should see some ether on this account.
 
 Now to become a validator, notice the message left by the node when we started it. There you can see the parameters you need to register your node as a validator. Fill the form on the web-ui with this data, mine looks like this:
 
+![](https://image.ibb.co/dkABGK/Screen_Shot_2018_08_01_at_16_56_44.png)
 
+Then submit the transaction and you should be a validator now. Now go back to the node and restart it, the validator warning should be gone now.
 
+## Populating the blockchain
+
+We now have a basic setup, but it would be nice to have some transactions in our blockchain. This is what we will do next.
 

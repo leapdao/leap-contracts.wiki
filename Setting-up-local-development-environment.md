@@ -18,7 +18,7 @@ Now run:
 truffle develop
 ```
 You should see something like this:
-![truffle]("https://preview.ibb.co/dsV3wK/truf.png")
+![truffle](https://image.ibb.co/mE3dVe/truf.png)
 
 
 

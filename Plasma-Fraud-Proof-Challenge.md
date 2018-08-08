@@ -22,7 +22,7 @@ also check out the [repository](https://github.com/parsec-labs/parsec-lib).
 
 **3. Bind to contract:**
 
-Parsec Bridge Address:[0xc119429d57b4b5b46d17cc4277b35e222989d5a4](https://rinkeby.etherscan.io/address/0xc119429d57b4b5b46d17cc4277b35e222989d5a4)
+Parsec Bridge Address:[0xb8a52d3e0c31484d94c5a9274b0ef0961ec1a823](https://rinkeby.etherscan.io/address/0xb8a52d3e0c31484d94c5a9274b0ef0961ec1a823)
 
 Hint: use [Remix](http://remix.ethereum.org/) for simplicity of reading and writing to contract.
 
@@ -133,8 +133,8 @@ Generating a proof:
 
 ## Submitting Block Hints:
 
-To become a validator, you need the staking token (PSC). Check out our [PSC faucet](http://stake-dev.parseclabs.org/faucet#0xc119429d57b4b5b46d17cc4277b35e222989d5a4).
+To become a validator, you need the staking token (PSC). Check out our [PSC faucet](http://stake-dev.parseclabs.org/faucet#0xb8a52d3e0c31484d94c5a9274b0ef0961ec1a823).
 
-Once you have tokens, you can user the [staking interface](http://stake-dev.parseclabs.org/#0xc119429d57b4b5b46d17cc4277b35e222989d5a4) to auction a slot.
+Once you have tokens, you can user the [staking interface](http://stake-dev.parseclabs.org/#0xb8a52d3e0c31484d94c5a9274b0ef0961ec1a823) to auction a slot.
 
 Use the `submitPeriod(yourSlotId, previousRoot, newRoot)` function from the ABI to submit a new Block.

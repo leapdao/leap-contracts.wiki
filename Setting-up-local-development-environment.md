@@ -83,6 +83,8 @@ Now to become a validator, notice the message left by the node when we started i
 
 Then submit the transaction and you should be a validator now. Now go back to the node and restart it, the validator warning should be gone now.
 
+Also, don't forget to send some ether to the node validator address, so it can pay for the gas fees when submitting transactions.
+
 ## Populating the blockchain
 
 We now have a basic setup, but it would be nice to have some transactions in our blockchain. This is what we will do next.

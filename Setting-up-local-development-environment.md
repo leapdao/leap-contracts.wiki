@@ -1,18 +1,18 @@
 This is a quick guide on how to setup a local development environment for working with the parsec codebase.
 
-To begin with, create a directory called something like ParsecLabsRepos somewhere on your file system:
+To begin with, create a directory called something like leapdao somewhere on your file system:
 ```
-mkdir ParsecLabsRepos
-cd ParsecLabsRepos
+mkdir leapdao
+cd leapdao
 ```
 
 ## Deploying smart contracts
 
-First we will deploy the required smart contracts in our local truffle network. Start by cloning [parsec-contracts](https://github.com/parsec-labs/parsec-contracts/) and building it:
+First we will deploy the required smart contracts in our local truffle network. Start by cloning [parsec-contracts](https://github.com/leapdao/leap-contracts/) and building it:
 ```
-git clone -b migrations https://github.com/parsec-labs/parsec-contracts.git
-cd parsec-contracts/
-npm install
+git clone -b migrations https://github.com/leapdao/leap-contracts.git
+cd leap-contracts/
+yarn
 ```
 Now run:
 ```
@@ -37,23 +37,26 @@ The above command will also generate a node_config.json configuration file which
 
 Leave the truffle console running, open a new terminal tab and cd into ParsecLabsRepos. Now run:
 ```
-git clone https://github.com/parsec-labs/parsec-node.git
-cd parsec-node/
+git clone https://github.com/leapdao/leap-node.git
+cd leap-node/
 yarn
 ```
 Now start the node with:
 ```
-DEBUG=parsec,parsec:tx,parsec:period node index.js --config=../parsec-contracts/node_config.json
+DEBUG=tendermint,leap-node* node index.js --config=../leap-contracts/node_config.json
 ```
 Should look something like this:
 
 ![](https://preview.ibb.co/foEhOz/Screen_Shot_2018_08_01_at_16_11_31.png)
 
+*⚠️Irrelevant for PoA contracts:*
 Now you need to buy a slot to become a validator on your chain. This means we have to interact with the bridge contract. You can do this in remix or you can use the web-ui.
+
+_TODO: add instruction how to set up PoA validator_
 
 ### Setting up remix
 
-First install [remixd](https://github.com/ethereum/remixd), which will allow remix to access your local files. Then run this in your parsec-contracts folder:
+First install [remixd](https://github.com/ethereum/remixd), which will allow remix to access your local files. Then run this in your leap-contracts folder:
 ```
 remixd -s .
 ```
@@ -61,22 +64,23 @@ Now go to [remix](https://remix.ethereum.org/). In the upper left corner you wil
 
 ![](https://image.ibb.co/dnUtVe/Screen_Shot_2018_08_01_at_16_21_24.png)
 
-Click this to connect remix to your contracts folder. Then in the left-most column, navigate to /localhost/contracts/ParsecBridge.sol. Now remix should compile your contract. Then in the upper right, click run and under environment select Web3 Provider. In the popup enter http://localhost:9545. Now you can load the ParsecBridge at address given by the truffle console when we ran migrations and can call functions on the contract.
+Click this to connect remix to your contracts folder. Then in the left-most column, navigate to /localhost/contracts/Bridge.sol. Now remix should compile your contract. Then in the upper right, click run and under environment select Web3 Provider. In the popup enter http://localhost:9545. Now you can load the Bridge at address given by the truffle console when we ran migrations and can call functions on the contract.
 
 ### Web-UI
 
-For supporting functions, the easiest way to interact with your contract is with the parsec-bridge-ui. In the ParsecLabsRepos folder, clone the web-ui repo:
+For supporting functions, the easiest way to interact with your contract is with the bridge-ui. In the leapdao folder, clone the web-ui repo:
 ```
-git clone https://github.com/parsec-labs/parsec-bridge-ui.git
-cd parsec-bridge-ui/
-npm install
+git clone https://github.com/leapdao/bridge-ui.git
+cd bridge-ui/
+yarn
 ```
-Now find your bridge address in the truffle console output and run this command:
-```
-NETWORK_ID=4447 BRIDGE_ADDR={your bridge address} yarn run start
-```
-You should now be able to visit the web-ui at http://localhost:1234. Now in metamask, select Costum RPC for the network provider and connect to http://localhost:9545. Then restore accounts from the seed given by the truffle console earlier. You should see some ether on this account.
 
+```
+yarn start
+```
+You should now be able to visit the web-ui at http://localhost:1234. Now in metamask, select Custum RPC for the network provider and connect to http://localhost:9545. Then restore accounts from the seed given by the truffle console earlier. You should see some ether on this account.
+
+*⚠️Irrelevant for PoA contracts:*
 Now to become a validator, notice the message left by the node when we started it. There you can see the parameters you need to register your node as a validator. Fill the form on the web-ui with this data, mine looks like this:
 
 ![](https://image.ibb.co/dkABGK/Screen_Shot_2018_08_01_at_16_56_44.png)

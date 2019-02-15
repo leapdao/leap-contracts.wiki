@@ -16,7 +16,7 @@ yarn
 ```
 Now run:
 ```
-truffle develop
+./node_modules/.bin/truffle develop
 ```
 You should see something like this:
 
@@ -31,11 +31,11 @@ You should see something like this:
 
 ![](https://preview.ibb.co/jLS0bK/Screen_Shot_2018_08_01_at_16_00_10.png)
 
-The above command will also generate a node_config.json configuration file which we will use later for running the parsec node.
+The above command will also generate a `build/nodeFiles/generatedConfig.json` configuration file which we will use later for running the leap node.
 
 ## Launching the node
 
-Leave the truffle console running, open a new terminal tab and cd into ParsecLabsRepos. Now run:
+Leave the truffle console running, open a new terminal tab and cd into `leapdao` folder. Now run:
 ```
 git clone https://github.com/leapdao/leap-node.git
 cd leap-node/
@@ -43,14 +43,11 @@ yarn
 ```
 Now start the node with:
 ```
-DEBUG=tendermint,leap-node* node index.js --config=../leap-contracts/node_config.json
+DEBUG=tendermint,leap-node* node index.js --config=../leap-contracts/build/nodeFiles/generatedConfig.json
 ```
 Should look something like this:
 
 ![](https://preview.ibb.co/foEhOz/Screen_Shot_2018_08_01_at_16_11_31.png)
-
-*⚠️Irrelevant for PoA contracts:*
-Now you need to buy a slot to become a validator on your chain. This means we have to interact with the bridge contract. You can do this in remix or you can use the web-ui.
 
 _TODO: add instruction how to set up PoA validator_
 
@@ -78,14 +75,10 @@ yarn
 ```
 yarn start
 ```
-You should now be able to visit the web-ui at http://localhost:1234. Now in metamask, select Custum RPC for the network provider and connect to http://localhost:9545. Then restore accounts from the seed given by the truffle console earlier. You should see some ether on this account.
+You should now be able to visit the web-ui at http://localhost:1234. Now in metamask, select Custom RPC for the network provider and connect to http://localhost:9545. Then restore accounts from the seed given by the truffle console earlier. You should see some ether on this account.
 
-*⚠️Irrelevant for PoA contracts:*
-Now to become a validator, notice the message left by the node when we started it. There you can see the parameters you need to register your node as a validator. Fill the form on the web-ui with this data, mine looks like this:
-
-![](https://image.ibb.co/dkABGK/Screen_Shot_2018_08_01_at_16_56_44.png)
-
-Then submit the transaction and you should be a validator now. Now go back to the node and restart it, the validator warning should be gone now.
+Now you should make your node to be validator on the network.
+TODO: Guide how to set a validator slot on PoaOperator contract.
 
 Also, don't forget to send some ether to the node validator address, so it can pay for the gas fees when submitting transactions.
 

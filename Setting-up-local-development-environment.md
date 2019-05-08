@@ -10,7 +10,7 @@ cd leapdao
 
 First we will deploy the required smart contracts in our local truffle network. Start by cloning [leap-contracts](https://github.com/leapdao/leap-contracts/) and building it:
 ```
-git clone -b migrations https://github.com/leapdao/leap-contracts.git
+git clone https://github.com/leapdao/leap-contracts.git
 cd leap-contracts/
 yarn
 ```
